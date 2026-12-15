@@ -65,7 +65,7 @@ A patched APK has a different signature, so it cannot update an official install
 | Patch | What it does |
 | --- | --- |
 | **Favorites on map** | Always shows your favorites as stars with their name on the map, on the phone and in Android Auto, also when you are not navigating. Home and work are left out, because Waze already shows those. |
-| **Alerts bar in Android Auto** (experimental) | A vertical bar on the right of the Android Auto map with the reports on your route in the next 10 km (speed cameras, police, accidents, jams, hazards, closures). Your car is at the bottom; the higher an icon, the farther away it is, with the distance to its left (in steps of 100 m). In a section control zone (trajectcontrole) a pill above the speedometer shows the speed limit, your average speed so far (green, orange or red) and the distance left. The bar's position is tuned for one car screen so far. |
+| **Alerts bar in Android Auto** (experimental) | A vertical bar on the right of the Android Auto map with the reports on your route in the next 10 km (speed cameras, police, accidents, jams, hazards, closures). Your car is at the bottom; the higher an icon, the farther away it is, with the distance to its left (in steps of 100 m). In a section control zone (trajectcontrole) a pill above the speedometer shows the speed limit, your average speed so far (green, orange or red) and the distance left. In Gearslip the bar moves along with the buttons when the music player is docked beside the map (split screen). The bar's position is tuned for one car screen so far. |
 
 The Waze patches rely on obfuscated Waze internals, so every new Waze version needs a check before it is added.
 

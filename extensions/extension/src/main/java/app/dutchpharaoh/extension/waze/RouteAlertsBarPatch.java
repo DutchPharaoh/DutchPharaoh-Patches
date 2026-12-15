@@ -301,7 +301,7 @@ public final class RouteAlertsBarPatch {
         static Bitmap bitmapOrEmpty() {
             Bitmap b = bitmap;
             if (b == null && BarGl.barWidthPx > 0) {
-                b = BarPainter.paint(BarGl.barWidthPx, BarGl.canvasWidthPx, BarGl.barHeightPx, alerts);
+                b = BarPainter.paint(BarGl.barWidthPx, BarGl.canvasWidthPx, BarGl.barHeightPx, BarGl.labelsTopPx, alerts);
                 bitmap = b;
             }
             return b;
@@ -481,7 +481,7 @@ public final class RouteAlertsBarPatch {
             if (BarGl.barWidthPx <= 0) {
                 return;
             }
-            bitmap = BarPainter.paint(BarGl.barWidthPx, BarGl.canvasWidthPx, BarGl.barHeightPx, alerts);
+            bitmap = BarPainter.paint(BarGl.barWidthPx, BarGl.canvasWidthPx, BarGl.barHeightPx, BarGl.labelsTopPx, alerts);
         }
     }
 
@@ -497,7 +497,11 @@ public final class RouteAlertsBarPatch {
         private BarPainter() {
         }
 
-        static Bitmap paint(int barWidth, int canvasWidth, int barHeight, List<Alert> alerts) {
+        /**
+         * @param labelsTop Highest place for a distance label, from the top of the bar: a label of a
+         *                  report above it goes just below it instead (the report's icon stays put).
+         */
+        static Bitmap paint(int barWidth, int canvasWidth, int barHeight, int labelsTop, List<Alert> alerts) {
             int width = Math.max(24, barWidth);
             int canvasW = Math.max(width, canvasWidth);
             int height = Math.max(80, barHeight);
@@ -532,8 +536,8 @@ public final class RouteAlertsBarPatch {
             }
 
             // Distance labels left of the icons, at the same height ("4,2" over "km"), so they never
-            // hit the car marker. Nearest first; one that would overlap a label already placed is
-            // left out.
+            // hit the car marker, and not above labelsTop. Nearest first; one that would overlap a
+            // label already placed is left out.
             float numberSize = width * 0.36f;
             float unitSize = width * 0.27f;
             float labelRight = cx - radius - width * 0.06f;
@@ -549,7 +553,8 @@ public final class RouteAlertsBarPatch {
                 textWidth = Math.max(textWidth, paint.measureText(text[1]));
                 float padX = numberSize * 0.3f;
                 float labelHeight = numberSize * 1.05f + unitSize * 1.15f + numberSize * 0.3f;
-                float top = Math.max(0, Math.min(height - labelHeight, ys[i] - labelHeight / 2f));
+                float minTop = Math.max(0, Math.min(height - labelHeight, labelsTop));
+                float top = Math.max(minTop, Math.min(height - labelHeight, ys[i] - labelHeight / 2f));
                 RectF rect = new RectF(Math.max(0, labelRight - textWidth - 2 * padX), top,
                         labelRight, top + labelHeight);
                 boolean free = true;
