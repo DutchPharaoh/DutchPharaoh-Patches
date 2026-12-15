@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.0.3",
+  "version": "2.0.4",
   "patches": [
     {
       "name": "24-hour arrival time",
@@ -369,7 +369,7 @@
     },
     {
       "name": "Waze hide sound button",
-      "description": "Removes Waze's sound button from the top row. Its place stays free, so the other buttons don't move and Waze's trip bar can start in the top-right corner.",
+      "description": "Removes Waze's sound button from the top row. Its place stays free, so the other buttons don't move and Waze's trip bar can start in the top-right corner, also in split screen.",
       "default": true,
       "category": null,
       "compatiblePackages": [

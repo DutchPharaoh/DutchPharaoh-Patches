@@ -1,3 +1,9 @@
+## [2.0.4](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.0.3...v2.0.4) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **gearslip:** Keep the top corner free for the Waze alerts bar in split screen ([796b4c9](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/796b4c984a712b3dbb97d6bb2f6dbe09ed31ad3b))
+
 ## [2.0.3](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.0.2...v2.0.3) (2026-12-15)
 
 ### 🐛 Bug Fixes
