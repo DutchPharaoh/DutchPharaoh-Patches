@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T22:09:14",
-  "description": "## [1.4.0](https://github.com/DutchPharaoh/De-Waze-Patches/compare/v1.3.1...v1.4.0) (2026-12-01)\n\n### ✨ New Features\n\n* Lay out the alerts bar for Gearslip ([3be21f3](https://github.com/DutchPharaoh/De-Waze-Patches/commit/3be21f3e9d76021b77c4c346e4c4f47bb02916e8))",
-  "download_url": "https://github.com/DutchPharaoh/De-Waze-Patches/releases/download/v1.4.0/patches-1.4.0.mpp",
+  "created_at": "2026-12-15T08:20:35",
+  "description": "## [2.0.0](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v1.4.0...v2.0.0) (2026-12-15)\n\n### ⚠ BREAKING CHANGES\n\n* The bundle is now called DutchPharaoh Patches and also\ncontains the Gearslip and Sofascore patches.\n\n### ✨ New Features\n\n* Merge the Gearslip and Sofascore patches into one bundle ([5e2b65b](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/5e2b65be75ca449b8a097a9dbb7d56651bdd9801))",
+  "download_url": "https://github.com/DutchPharaoh/DutchPharaoh-Patches/releases/download/v2.0.0/patches-2.0.0.mpp",
   "signature_download_url": "",
-  "version": "1.4.0"
+  "version": "2.0.0"
 }
