@@ -60,18 +60,6 @@ A patched APK has a different signature, so it cannot update an official install
 | **Show team logos in full standings** | In *Standings*, the compact view shows the club logo before the team name, but the full view (P, W, D, L, goals, points) and the form view drop it. Sofascore only shows the logo there when the table is at least 580dp wide, which in practice means tablets. This patch shows it in every view. The header row is adjusted the same way, so the columns stay lined up. |
 | **Show goal difference in full standings** | Adds the goal difference column (*Diff*) after the goals column in the full view, as in the compact view. Sofascore drops it there for football (it only keeps it for handball, rugby, water polo, basketball and baseball). The column is only shown when the table has goal-difference data; the header row uses the same column list. The values shrink their text (8–12sp) to fit, so the table does not scroll sideways. Column titles are kept on one line, so a title such as *PTS* shrinks a little instead of wrapping to *PT / S* (in the Compose table of the standings tab, `tmm.c` in 26.11.23, by setting `softWrap = false`, `maxLines = 1` and an auto-size of 6–12sp on the title `Text`). |
 
-### How it works
-
-Since 26.11.23 the standings tab is drawn with Compose. Its table (`jmm.invoke` in 26.11.23) computes `showLogo = maxWidth >= 580.dp`; the patch changes that `580f` into `0f`, so the rows show the logo and the header keeps the 32dp for it. The method is found by the `580f` literal followed by the `Dp` compare and `if-ltz`.
-
-Other screens still use the older view-based table. There the row binder (`ha9.F` in 26.11.23) loads the logo with a static `(ImageView, int)` call and then, in the full and form views, calls `logo.setVisibility(GONE)`. The patch sets the logo back to `VISIBLE` right after both of those calls. The header binder (`ha9.E`) makes the team-name column `logoSpace + 108` dp wide, where `logoSpace` is 32 only in the compact view; the patch replaces that sum with the constant 140, so the columns line up. Both methods are found by their shape (static, parameter types) and a string (`"OTL"` for the row, `"#"` for the header), and the patch fails if it does not find exactly two GONE calls and one `+108`.
-
-For the goal difference, the patch removes the `column == SCORE_DIFF -> skip` branch in the method that builds the column lists (`nnm.invokeSuspend` in 26.11.23), found by its `Set.contains` / `if-eq` instruction pattern and the strings `" - "`, `"AFC East"` and `"NFC West"`.
-
-On a very narrow screen with many columns, the logo takes 32dp from the team name; the team name keeps its minimum width of 108dp.
-
-
-
 ## 🗺️ Waze
 
 | Patch | What it does |
@@ -80,18 +68,6 @@ On a very narrow screen with many columns, the logo takes 32dp from the team nam
 | **Alerts bar in Android Auto** (experimental) | A vertical bar on the right of the Android Auto map with the reports on your route in the next 10 km (speed cameras, police, accidents, jams, hazards, closures). Your car is at the bottom; the higher an icon, the farther away it is, with the distance to its left (in steps of 100 m). In a section control zone (trajectcontrole) a pill above the speedometer shows the speed limit, your average speed so far (green, orange or red) and the distance left. The bar's position is tuned for one car screen so far. |
 
 The Waze patches rely on obfuscated Waze internals, so every new Waze version needs a check before it is added.
-
-### How it works
-
-**Favorites on map** adds three small hooks; all logic lives in `FavoritesOnMapPatch.java` in the extension. If the stars do not show, check `adb logcat -s WazeFavoritesOnMap`.
-
-**Alerts bar in Android Auto**: Waze's map engine renders and swaps the car map natively, so the bar cannot be drawn into its frames. Instead the patch hooks Waze's Android Auto `SurfaceCallback` and hands Waze an intermediate surface; the extension copies each map frame onto the real car surface with the bar on top (one extra GPU copy per frame; touch input is unaffected). The bar is only shown while navigating, because without a route Waze puts extra buttons where the bar would go. Its size is in dp, and it follows the right edge of the visible area that Android Auto reports, so it stays in the button column in split screen too.
-
-The reports come from `RtAlertsNativeManager.getRtAlertsOnRoute()`, polled every 2 seconds while the car map is visible; speed cameras (types 1000 and up) are included too. Code: `RouteAlertsBarPatch.java` (hooks, data and painting) and `BarGl.java` (compositor and layout).
-
-The average speed pill (`AverageSpeedZone.java`) uses Waze's zone callbacks (`NavigationInfoNativeManagerBase.onAverageSpeedCamZone*JNI` and the segment insights) for the distance left. Waze does not report the average, so it is the distance driven since the zone started divided by the time. The speed limit comes from Waze's speedometer state. The compositor draws the pill too.
-
-To simulate a zone: `adb shell setprop log.tag.DeWazeAlertsBar DEBUG`, restart Waze, then `adb shell am broadcast -a app.dewaze.ZONE_TEST -p com.waze --ei left 5000 --ei limit 100` (send a lower `left` a few seconds later; `--ez clear true` ends it). Test without a car with the Android Auto Desktop Head Unit (DHU) from the Android SDK. Logs: `adb logcat -s DeWazeAlertsBar`.
 
 ## 🛠️ Building
 
@@ -111,6 +87,7 @@ using conventional commits (`feat:`, `fix:`); on other branches it only checks t
   (the patch itself plus its fingerprints), per app (`gearslip`, `sofascore`, `waze`).
 - `patches/src/main/kotlin/app/dutchpharaoh/patches/shared/Constants.kt`: the supported app versions.
 - `extensions/extension/src/main/java/app/dutchpharaoh/extension/<app>/`: the Java code the patches call at runtime.
+- `docs/`: developer notes on how the [Sofascore](docs/sofascore.md) and [Waze](docs/waze.md) patches work.
 
 ## 📜 License
 
