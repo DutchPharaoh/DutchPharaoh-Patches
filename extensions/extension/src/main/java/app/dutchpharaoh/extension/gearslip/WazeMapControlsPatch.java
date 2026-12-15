@@ -164,6 +164,27 @@ public final class WazeMapControlsPatch {
         return modifier == null ? defaults : defaults & ~MODIFIER_DEFAULT_BIT;
     }
 
+    /**
+     * Called by GsIconButton where it picks its modifier. Gearslip's build drops the button's own
+     * modifier and always takes Modifier.Companion there, because no Gearslip call passes one.
+     *
+     * @param current The modifier GsIconButton picked.
+     * @param passed  The modifier its caller passed, or null.
+     * @return {@code passed} when there is one, else {@code current}, else Modifier.Companion.
+     */
+    public static Object iconButtonModifier(Object current, Object passed) {
+        if (passed != null) return passed;
+        if (current != null) return current;
+        try {
+            if (modifierCompanion == null) {
+                modifierCompanion = Class.forName("androidx.compose.ui.Modifier$Companion")
+                        .getField("$$INSTANCE").get(null);
+            }
+        } catch (Throwable ignored) {
+        }
+        return modifierCompanion;
+    }
+
     /** Whether the action shows one of Waze's sound icons (on, off, alerts only). */
     private static boolean isSound(Object action) {
         try {
