@@ -1,3 +1,9 @@
+## [2.0.2](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.0.1...v2.0.2) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **waze:** Move the alerts bar along with Gearslip's split screen ([1d61a07](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/1d61a07e00e7553b0d44d151f6428611f8e56a0f))
+
 ## [2.0.1](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.0.0...v2.0.1) (2026-12-15)
 
 ### 🐛 Bug Fixes
