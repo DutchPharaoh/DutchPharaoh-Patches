@@ -48,6 +48,16 @@ public final class NotificationsButtonPatch {
     private static Method spacer;
     private static Object gap;
 
+    /**
+     * Class.forName for Gearslip's own Kotlin classes. R8 turns Class.forName with a fixed name
+     * into a direct reference, which pulled empty copies of kotlin.* classes into the extension.
+     * The extension is merged into every app this bundle patches, and in Waze those empty copies
+     * replaced the real Kotlin classes of other bundles' extensions, so Waze crashed at start.
+     */
+    private static Class<?> appClass(String name) throws ClassNotFoundException {
+        return Class.forName(name);
+    }
+
     /** Space between the bell and the clock, in dp. */
     private static final float GAP_DP = 8f;
 
@@ -82,16 +92,16 @@ public final class NotificationsButtonPatch {
         try {
             if (navItem == null) {
                 Class<?> imageVector = Class.forName("androidx.compose.ui.graphics.vector.ImageVector");
-                function0 = Class.forName("kotlin.jvm.functions.Function0");
+                function0 = appClass("kotlin.jvm.functions.Function0");
                 Class<?> gapComposer = Class.forName("androidx.compose.runtime.GapComposer");
                 Class<?> carScreen = Class.forName(CAR + "CarScreen");
                 notificationsScreenClass = Class.forName(CAR + "CarScreen$Notifications");
                 notificationsScreen = notificationsScreenClass.getConstructor(String.class);
                 push = navigator.getClass().getMethod("push", carScreen, String.class, int.class);
                 getCurrent = navigator.getClass().getMethod("getCurrent");
-                bellIcon = Class.forName("kotlin.time.DurationKt").getMethod("getNotifications");
+                bellIcon = appClass("kotlin.time.DurationKt").getMethod("getNotifications");
                 collectAsState = Class.forName("androidx.compose.runtime.Updater").getMethod("collectAsState",
-                        Class.forName("kotlinx.coroutines.flow.StateFlow"), gapComposer, int.class);
+                        appClass("kotlinx.coroutines.flow.StateFlow"), gapComposer, int.class);
                 stateValue = Class.forName("androidx.compose.runtime.State").getMethod("getValue");
                 historyFlow = Class.forName("app.seb3thehacker.gearslip.notify.CarNotifications")
                         .getField("history").get(null);
