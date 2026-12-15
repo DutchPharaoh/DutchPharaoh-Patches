@@ -71,6 +71,30 @@ final class BarGl {
     static final float GEARSLIP_BAR_BOTTOM_FROM_MAP_BOTTOM_DP = 140f;
     /** Bottom of the average speed pill from the bottom of the visible map. */
     static final float GEARSLIP_ZONE_BOTTOM_FROM_MAP_BOTTOM_DP = 140f;
+    /**
+     * Bottom of Gearslip's top button row (12 dp padding + 54 dp button) plus a small gap. The
+     * distance labels left of the bar stay below it: Gearslip draws its buttons over the map, so
+     * a label next to them would be hidden.
+     */
+    static final float GEARSLIP_LABELS_TOP_DP = 12f + 54f + 4f;
+
+    // Gearslip split screen (player docked on the right): the map keeps its full width under the
+    // player, and Gearslip reports the player and its button column as covered. The button column
+    // (54 dp wide, 12 dp from the player) moves left with it, and the app's top row folds behind
+    // one three-dots button at the top of that column.
+
+    /** Gearslip's ICON_BUTTON_SIZE. */
+    static final float GEARSLIP_BUTTON_DP = 54f;
+    /** The button column's padding from the edge of the map. */
+    static final float GEARSLIP_EDGE_PADDING_DP = 12f;
+    /** Top of the bar in split screen: under the three-dots button (padding + button + gap + 2). */
+    static final float GEARSLIP_SPLIT_BAR_TOP_DP = 12f + 54f + 8f + 2f;
+    /** Gearslip's docked player: one part in 3.6 of the width, between 240 and 340 dp. */
+    static final float GEARSLIP_PLAYER_SHARE = 3.6f;
+    static final float GEARSLIP_PLAYER_MIN_DP = 240f;
+    static final float GEARSLIP_PLAYER_MAX_DP = 340f;
+    /** How far the reported visible area may be off from the expected split-screen layout. */
+    static final float GEARSLIP_SPLIT_TOLERANCE_DP = 24f;
 
     // endregion
 
@@ -78,6 +102,8 @@ final class BarGl {
     static volatile int barWidthPx;
     static volatile int canvasWidthPx;
     static volatile int barHeightPx;
+    /** Highest place for a distance label, from the top of the bar, in pixels. */
+    static volatile int labelsTopPx;
 
     private static final String VERTEX_SHADER =
             "attribute vec2 aPos;\n"
@@ -142,6 +168,8 @@ final class BarGl {
         private final float barWidth;
         private final float canvasWidth;
         private float barHeight;
+        /** Highest place for a distance label, from the top of the bar. */
+        private float labelsTop;
         private final HandlerThread thread;
         private final Handler handler;
         private final float[] texMatrix = new float[16];
@@ -261,6 +289,7 @@ final class BarGl {
             barWidthPx = Math.round(barWidth);
             canvasWidthPx = Math.round(canvasWidth);
             barHeightPx = Math.round(barHeight);
+            labelsTopPx = Math.round(labelsTop);
             RouteAlertsBarPatch.AlertsSource.invalidate();
             AverageSpeedZone.dpPx = px;
             AverageSpeedZone.repaint();
@@ -309,8 +338,9 @@ final class BarGl {
             // The bar on top.
             RouteAlertsBarPatch.onCarFrame();
             if (updateLayout()) {
-                // The bar changed height: repaint it at the new size.
+                // The bar changed size or its labels moved: repaint it.
                 barHeightPx = Math.round(barHeight);
+                labelsTopPx = Math.round(labelsTop);
                 RouteAlertsBarPatch.AlertsSource.invalidate();
             }
             Bitmap bitmap = RouteAlertsBarPatch.shouldShowBar()
@@ -372,21 +402,45 @@ final class BarGl {
         }
 
         /**
-         * Sets the bar's top and height for the current host.
+         * Sets the bar's top and height, and where its labels may start, for the current host.
          *
-         * @return Whether the height changed.
+         * @return Whether the height or the labels' top changed, so the bar needs repainting.
          */
         private boolean updateLayout() {
             float oldHeight = barHeight;
+            float oldLabelsTop = labelsTop;
             if (RouteAlertsBarPatch.isGearslip()) {
-                barTop = GEARSLIP_BAR_TOP_DP * px;
+                boolean split = isGearslipSplit();
+                barTop = (split ? GEARSLIP_SPLIT_BAR_TOP_DP : GEARSLIP_BAR_TOP_DP) * px;
                 barHeight = Math.max(barWidth * 2,
                         mapBottom() - GEARSLIP_BAR_BOTTOM_FROM_MAP_BOTTOM_DP * px - barTop);
+                // Full screen: the bar starts level with the top button row, so the labels of
+                // the reports up there move down below it. Split screen: the bar is already below.
+                labelsTop = Math.max(0f, GEARSLIP_LABELS_TOP_DP * px - barTop);
             } else {
                 barTop = BAR_TOP_DP * px;
                 barHeight = Math.max(barWidth * 2, height - BAR_BOTTOM_FROM_BOTTOM_DP * px - barTop);
+                labelsTop = 0f;
             }
-            return Math.round(barHeight) != Math.round(oldHeight);
+            return Math.round(barHeight) != Math.round(oldHeight)
+                    || Math.round(labelsTop) != Math.round(oldLabelsTop);
+        }
+
+        /**
+         * Whether Gearslip has its player docked on the right: the map's visible area then ends
+         * a player's width plus the button column before the right edge.
+         */
+        private boolean isGearslipSplit() {
+            android.graphics.Rect visible = RouteAlertsBarPatch.visibleArea;
+            if (visible == null || visible.right <= visible.left || visible.right > width) {
+                return false;
+            }
+            float widthDp = width / px;
+            float playerDp = Math.max(GEARSLIP_PLAYER_MIN_DP,
+                    Math.min(GEARSLIP_PLAYER_MAX_DP, widthDp / GEARSLIP_PLAYER_SHARE));
+            float expectedGapDp = playerDp + GEARSLIP_EDGE_PADDING_DP + GEARSLIP_BUTTON_DP;
+            float gapDp = (width - visible.right) / px;
+            return Math.abs(gapDp - expectedGapDp) <= GEARSLIP_SPLIT_TOLERANCE_DP;
         }
 
         /** Bottom of the map the driver sees: Gearslip's nav bar covers the rest of the surface. */
@@ -401,6 +455,10 @@ final class BarGl {
         /** Follows the button column, also when split screen moves it left. */
         private float barCenterX() {
             if (RouteAlertsBarPatch.isGearslip()) {
+                if (isGearslipSplit()) {
+                    // The centre of the button column, which starts where the visible area ends.
+                    return RouteAlertsBarPatch.visibleArea.right + GEARSLIP_BUTTON_DP / 2f * px;
+                }
                 return width - GEARSLIP_BAR_CENTER_FROM_RIGHT_DP * px;
             }
             android.graphics.Rect visible = RouteAlertsBarPatch.visibleArea;
