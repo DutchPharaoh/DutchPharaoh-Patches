@@ -51,8 +51,7 @@ A patched APK has a different signature, so it cannot update an official install
 | **Wireless video quality** (off by default) | Over a wireless connection Gearslip sends 30 fps at about a third of the cable's bitrate (at most 8 Mbit/s). This sends 60 fps when the car offers it, at 60% of the cable's bitrate (at most 15 Mbit/s). Use it with Adaptive video quality on. |
 | **Directions on the car's dashboard** | Shows the directions on the car's instrument cluster, as Android Auto does: claims the car's navigation focus while an app navigates, and sends the turns and distances in the newer messages (0x8006 / 0x8007) that cars on protocol 1.6+ read, such as Hyundai and Kia. |
 | **Waze pinch to zoom** | Pinch to zoom works in Waze, as in Android Auto. Gearslip sends both a scroll and a zoom for every pinch step, and every scroll ends Waze's pinch. For Waze only, Gearslip now sends just the zoom while you pinch. Other apps are unchanged. |
-
-*Keep music player entries* is based on JohninNL's patch of the same name from `nl-morphe-patches`, rewritten for Gearslip `0.4.0-alpha`.
+| **Keep music player entries** | For apps that also add a car Settings screen, such as YT Music Morphe, Gearslip 0.4 shows only that Settings screen in the drawer and drops the music player. This patch drops the Settings screen when the same app also has a music player, so the drawer shows the player. Based on JohninNL's patch of the same name from `nl-morphe-patches`, rewritten for Gearslip `0.4.0-alpha`. |
 
 ## ⚽ Sofascore
 
