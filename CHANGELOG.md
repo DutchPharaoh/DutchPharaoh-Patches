@@ -1,3 +1,9 @@
+## [2.0.5](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.0.4...v2.0.5) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **gearslip:** Make the three-dots button actually move in split screen ([6f75348](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/6f75348863f56c5d3a04e4c32a5f4008c17a4e51))
+
 ## [2.0.4](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.0.3...v2.0.4) (2026-12-15)
 
 ### 🐛 Bug Fixes
