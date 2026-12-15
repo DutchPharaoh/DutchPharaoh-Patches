@@ -1,3 +1,9 @@
+## [2.0.3](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.0.2...v2.0.3) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* Keep empty Kotlin classes out of the extension ([4974bc8](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/4974bc877cb7ee70d4a1db23e15746afaa4c667e))
+
 ## [2.0.2](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.0.1...v2.0.2) (2026-12-15)
 
 ### 🐛 Bug Fixes
