@@ -9,3 +9,5 @@ Other screens still use the older view-based table. There the row binder (`ha9.F
 For the goal difference, the patch removes the `column == SCORE_DIFF -> skip` branch in the method that builds the column lists (`nnm.invokeSuspend` in 26.11.23), found by its `Set.contains` / `if-eq` instruction pattern and the strings `" - "`, `"AFC East"` and `"NFC West"`.
 
 On a very narrow screen with many columns, the logo takes 32dp from the team name; the team name keeps its minimum width of 108dp.
+
+Column titles are kept on one line in the Compose table of the standings tab (`tmm.c` in 26.11.23) by setting `softWrap = false`, `maxLines = 1` and an auto-size of 6–12sp on the title `Text`.
