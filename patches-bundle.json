@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-15T08:31:06",
-  "description": "## [2.0.1](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.0.0...v2.0.1) (2026-12-15)\n\n### 🐛 Bug Fixes\n\n* **sofascore:** Support Sofascore 26.11.23 ([369d507](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/369d507d9f7951fa7493787cb82745673a4f027e))",
-  "download_url": "https://github.com/DutchPharaoh/DutchPharaoh-Patches/releases/download/v2.0.1/patches-2.0.1.mpp",
+  "created_at": "2026-12-15T10:06:34",
+  "description": "## [2.0.2](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.0.1...v2.0.2) (2026-12-15)\n\n### 🐛 Bug Fixes\n\n* **waze:** Move the alerts bar along with Gearslip's split screen ([1d61a07](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/1d61a07e00e7553b0d44d151f6428611f8e56a0f))",
+  "download_url": "https://github.com/DutchPharaoh/DutchPharaoh-Patches/releases/download/v2.0.2/patches-2.0.2.mpp",
   "signature_download_url": "",
-  "version": "2.0.1"
+  "version": "2.0.2"
 }
