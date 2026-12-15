@@ -1,3 +1,9 @@
+## [2.0.1](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.0.0...v2.0.1) (2026-12-15)
+
+### 🐛 Bug Fixes
+
+* **sofascore:** Support Sofascore 26.11.23 ([369d507](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/369d507d9f7951fa7493787cb82745673a4f027e))
+
 ## [2.0.0](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v1.4.0...v2.0.0) (2026-12-15)
 
 ### ⚠ BREAKING CHANGES

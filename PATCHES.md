@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.0.0** (`main`) · **17 patches** across **3 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.0.1** (`main`) · **17 patches** across **3 apps** · back to [README](README.md)
 
 ---
 
@@ -28,12 +28,12 @@
 
 ## Sofascore (com.sofascore.results)
 
-**Supported versions:** `26.11.09` `26.11.03`
+**Supported versions:** `26.11.23`
 
 | Patch | Details |
 |---|---|
 | **Show goal difference in full standings** | Adds the goal difference column (Diff) after the goals column in the full standings view, as in the compact view. Sofascore normally drops it there for football. Column titles are kept on one line, so they shrink instead of wrapping ("PT / S"). |
-| **Show team logos in full standings** | Shows the team logo in front of the team name in the full and form standings views, as in the compact view. Sofascore normally only does this on screens of at least 580dp wide (tablets). |
+| **Show team logos in full standings** | Shows the team logo in front of the team name in the full and form standings views, as in the compact view. Sofascore normally only shows it in the compact view. |
 
 ---
 

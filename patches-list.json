@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "patches": [
     {
       "name": "24-hour arrival time",
@@ -329,14 +329,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.11.09",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "26.11.03",
+              "version": "26.11.23",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -349,7 +342,7 @@
     },
     {
       "name": "Show team logos in full standings",
-      "description": "Shows the team logo in front of the team name in the full and form standings views, as in the compact view. Sofascore normally only does this on screens of at least 580dp wide (tablets).",
+      "description": "Shows the team logo in front of the team name in the full and form standings views, as in the compact view. Sofascore normally only shows it in the compact view.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -363,14 +356,7 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "26.11.09",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "26.11.03",
+              "version": "26.11.23",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
