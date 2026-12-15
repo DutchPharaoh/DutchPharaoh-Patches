@@ -1,3 +1,14 @@
+## [2.0.0](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v1.4.0...v2.0.0) (2026-12-15)
+
+### ⚠ BREAKING CHANGES
+
+* The bundle is now called DutchPharaoh Patches and also
+contains the Gearslip and Sofascore patches.
+
+### ✨ New Features
+
+* Merge the Gearslip and Sofascore patches into one bundle ([5e2b65b](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/5e2b65be75ca449b8a097a9dbb7d56651bdd9801))
+
 ## [1.4.0](https://github.com/DutchPharaoh/De-Waze-Patches/compare/v1.3.1...v1.4.0) (2026-12-01)
 
 ### ✨ New Features
