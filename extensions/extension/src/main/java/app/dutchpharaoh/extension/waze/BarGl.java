@@ -81,14 +81,13 @@ final class BarGl {
     // Gearslip split screen (player docked on the right): the map keeps its full width under the
     // player, and Gearslip reports the player and its button column as covered. The button column
     // (54 dp wide, 12 dp from the player) moves left with it, and the app's top row folds behind
-    // one three-dots button at the top of that column.
+    // one three-dots button, which the "Waze hide sound button" Gearslip patch moves one place to
+    // the left. The bar then starts in the free corner at the top, as in full screen.
 
     /** Gearslip's ICON_BUTTON_SIZE. */
     static final float GEARSLIP_BUTTON_DP = 54f;
     /** The button column's padding from the edge of the map. */
     static final float GEARSLIP_EDGE_PADDING_DP = 12f;
-    /** Top of the bar in split screen: under the three-dots button (padding + button + gap + 2). */
-    static final float GEARSLIP_SPLIT_BAR_TOP_DP = 12f + 54f + 8f + 2f;
     /** Gearslip's docked player: one part in 3.6 of the width, between 240 and 340 dp. */
     static final float GEARSLIP_PLAYER_SHARE = 3.6f;
     static final float GEARSLIP_PLAYER_MIN_DP = 240f;
@@ -410,12 +409,11 @@ final class BarGl {
             float oldHeight = barHeight;
             float oldLabelsTop = labelsTop;
             if (RouteAlertsBarPatch.isGearslip()) {
-                boolean split = isGearslipSplit();
-                barTop = (split ? GEARSLIP_SPLIT_BAR_TOP_DP : GEARSLIP_BAR_TOP_DP) * px;
+                barTop = GEARSLIP_BAR_TOP_DP * px;
                 barHeight = Math.max(barWidth * 2,
                         mapBottom() - GEARSLIP_BAR_BOTTOM_FROM_MAP_BOTTOM_DP * px - barTop);
-                // Full screen: the bar starts level with the top button row, so the labels of
-                // the reports up there move down below it. Split screen: the bar is already below.
+                // The bar starts level with the top button row (or the three-dots button in split
+                // screen), so the labels of the reports up there move down below it.
                 labelsTop = Math.max(0f, GEARSLIP_LABELS_TOP_DP * px - barTop);
             } else {
                 barTop = BAR_TOP_DP * px;
