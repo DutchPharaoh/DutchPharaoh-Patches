@@ -1,4 +1,4 @@
-package app.dewaze.patches.favorites
+package app.dutchpharaoh.patches.waze.favorites
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
@@ -7,14 +7,14 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.dewaze.patches.shared.Constants.COMPATIBILITY_WAZE
+import app.dutchpharaoh.patches.shared.Constants.COMPATIBILITY_WAZE
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
-private const val EXTENSION_CLASS = "Lapp/dewaze/extension/FavoritesOnMapPatch;"
+private const val EXTENSION_CLASS = "Lapp/dutchpharaoh/extension/waze/FavoritesOnMapPatch;"
 private const val DRIVE_TO_MANAGER_BASE = "Lcom/waze/navigate/DriveToNativeManagerBase;"
 
 @Suppress("unused")

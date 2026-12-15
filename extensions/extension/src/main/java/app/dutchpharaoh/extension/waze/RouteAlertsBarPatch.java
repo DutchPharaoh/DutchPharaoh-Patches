@@ -1,4 +1,4 @@
-package app.dewaze.extension;
+package app.dutchpharaoh.extension.waze;
 
 import android.content.Context;
 import android.graphics.Bitmap;
