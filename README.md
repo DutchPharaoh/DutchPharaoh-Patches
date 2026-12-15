@@ -37,8 +37,6 @@ A patched APK has a different signature, so it cannot update an official install
 
 ## 🚗 Gearslip
 
-Based on JohninNL's Gearslip patches from `nl-morphe-patches`.
-
 | Patch | What it does |
 | --- | --- |
 | **High resolution video** | On cars whose touchscreen reports a smaller size than their best video format, such as the 2025 Hyundai Kona (touch 800x480, video up to 1920x1080), Gearslip picks the 800x480 format and the car upscales it. This patch picks the largest offered format up to 1920x1080; the car sends touches in that format's coordinates, so Gearslip's own touch handling stays as it is. A resolution set in `vehicles.json` still wins. Set **Screen size** to **From the car**. |
@@ -54,15 +52,7 @@ Based on JohninNL's Gearslip patches from `nl-morphe-patches`.
 | **Directions on the car's dashboard** | Shows the directions on the car's instrument cluster, as Android Auto does: claims the car's navigation focus while an app navigates, and sends the turns and distances in the newer messages (0x8006 / 0x8007) that cars on protocol 1.6+ read, such as Hyundai and Kia. |
 | **Waze pinch to zoom** | Pinch to zoom works in Waze, as in Android Auto. Gearslip sends both a scroll and a zoom for every pinch step, and every scroll ends Waze's pinch. For Waze only, Gearslip now sends just the zoom while you pinch. Other apps are unchanged. |
 
-### Status of JohninNL's Gearslip-related patches
-
-| Patch (JohninNL) | Status in this repository |
-| --- | --- |
-| Gearslip: **Keep music player entries** | Ported to `0.4.0-alpha`. Still needed: Gearslip 0.4 shows only the car Settings screen for apps such as YT Music Morphe and drops their music player. |
-| Gearslip: **Hide apps from drawer** | Not ported. Built into Gearslip `0.4.0-alpha` (Apps card on the phone). |
-| Gearslip: **Control car display density** | Not ported. Built into Gearslip `0.4.0-alpha` (Car display density under Screen). |
-| YouTube Music: **Gearslip music browser support** | Not needed. The official Morphe YouTube Music Android Auto patches (third-party apps) already allow any media browser client, Gearslip included (checked on YT Music 9.30.53 with Morphe Patches 2.5.0-dev.7). |
-| WuPlay Mobile: **Add Gearslip car interface** | Not included. |
+*Keep music player entries* is based on JohninNL's patch of the same name from `nl-morphe-patches`, rewritten for Gearslip `0.4.0-alpha`.
 
 ## ⚽ Sofascore
 
