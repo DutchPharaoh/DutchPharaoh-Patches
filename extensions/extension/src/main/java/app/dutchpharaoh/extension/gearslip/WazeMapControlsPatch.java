@@ -19,7 +19,8 @@ import java.util.Map;
  *   <li>The remaining map buttons (zoom, and while zooming: zoom in, zoom out, re-centre)
  *       move to the bottom of the right edge.</li>
  *   <li>With the "Waze hide sound button" patch: the sound button goes, and its place at the
- *       right end of the top row stays empty, so the trip bar can start in that corner.</li>
+ *       right end of the top row stays empty, so the trip bar can start in that corner. In
+ *       split screen the three-dots button the top row folds behind moves one place left.</li>
  * </ul>
  *
  * Other apps are left as they are. Gearslip's model classes are reached by reflection,
@@ -52,6 +53,10 @@ public final class WazeMapControlsPatch {
     private static Method then;
     private static Object spaceBetween;
     private static Method padding;
+    private static Object modifierCompanion;
+
+    /** GsIconButton's defaults mask: the bit of its Modifier parameter (the fourth). */
+    private static final int MODIFIER_DEFAULT_BIT = 1 << 3;
 
     private WazeMapControlsPatch() {
     }
@@ -125,6 +130,38 @@ public final class WazeMapControlsPatch {
         } catch (Throwable t) {
             return modifier;
         }
+    }
+
+    /**
+     * @return The modifier for the three-dots button that the app's buttons fold behind in split
+     * screen: for Waze with "Waze hide sound button", with the same free place at its right as the
+     * top row in full screen, so the trip bar can start in that corner. Otherwise null, so the
+     * button keeps its default modifier.
+     */
+    public static Object moreButtonModifier() {
+        if (!waze || !hideSound) return null;
+        try {
+            if (padding == null) {
+                Class<?> modifierClass = Class.forName("androidx.compose.ui.Modifier");
+                padding = Class.forName("androidx.compose.foundation.layout.OffsetKt").getMethod(
+                        "padding-qDBjuR0", modifierClass, float.class, float.class, float.class, float.class);
+            }
+            if (modifierCompanion == null) {
+                modifierCompanion = Class.forName("androidx.compose.ui.Modifier$Companion")
+                        .getField("$$INSTANCE").get(null);
+            }
+            return padding.invoke(null, modifierCompanion, 0f, 0f, BUTTON_SLOT_DP, 0f);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /**
+     * @return The three-dots button's defaults mask: with its modifier no longer left at the
+     * default when {@link #moreButtonModifier()} gave one.
+     */
+    public static int moreButtonDefaults(Object modifier, int defaults) {
+        return modifier == null ? defaults : defaults & ~MODIFIER_DEFAULT_BIT;
     }
 
     /** Whether the action shows one of Waze's sound icons (on, off, alerts only). */
