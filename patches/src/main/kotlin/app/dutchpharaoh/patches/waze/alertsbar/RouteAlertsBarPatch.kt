@@ -1,12 +1,12 @@
-package app.dewaze.patches.alertsbar
+package app.dutchpharaoh.patches.waze.alertsbar
 
-import app.dewaze.patches.shared.Constants.COMPATIBILITY_WAZE
+import app.dutchpharaoh.patches.shared.Constants.COMPATIBILITY_WAZE
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.mutableClassDefBy
 
-private const val EXTENSION_CLASS = "Lapp/dewaze/extension/RouteAlertsBarPatch;"
+private const val EXTENSION_CLASS = "Lapp/dutchpharaoh/extension/waze/RouteAlertsBarPatch;"
 private const val SURFACE_CALLBACK = "Landroidx/car/app/SurfaceCallback;"
 private const val SURFACE_CONTAINER = "Landroidx/car/app/SurfaceContainer;"
 private const val HOST_INFO = "Landroidx/car/app/HostInfo;"
@@ -17,7 +17,7 @@ private const val HOST_INFO = "Landroidx/car/app/HostInfo;"
  */
 private const val CAR_SURFACE_FAN_OUT = "Lcom/waze/car_lib/k/a/g;"
 
-private const val ZONE_EXTENSION_CLASS = "Lapp/dewaze/extension/AverageSpeedZone;"
+private const val ZONE_EXTENSION_CLASS = "Lapp/dutchpharaoh/extension/waze/AverageSpeedZone;"
 private const val NAVIGATION_INFO_BASE = "Lcom/waze/navigate/NavigationInfoNativeManagerBase;"
 private const val INSIGHTS_INFRA_BASE = "Lcom/waze/insights_infra/InsightsInfraNativeManagerBase;"
 

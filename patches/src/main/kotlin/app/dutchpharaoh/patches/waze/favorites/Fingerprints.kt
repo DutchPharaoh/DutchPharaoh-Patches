@@ -1,4 +1,4 @@
-package app.dewaze.patches.favorites
+package app.dutchpharaoh.patches.waze.favorites
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.fieldAccess
