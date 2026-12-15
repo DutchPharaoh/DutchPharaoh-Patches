@@ -1,6 +1,6 @@
 # DutchPharaoh Patches
 
-[Morphe](https://morphe.software) patches for **Gearslip**, **Sofascore** and **Waze**, in one source.
+A collection of [Morphe](https://morphe.software) patches by DutchPharaoh, in one source. See below for the supported apps and versions.
 
 ## ➕ How to use these patches
 

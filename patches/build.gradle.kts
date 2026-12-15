@@ -15,7 +15,7 @@ group = "app.dutchpharaoh"
 patches {
     about {
         name = "DutchPharaoh Patches"
-        description = "Morphe patches for Gearslip, Sofascore and Waze"
+        description = "Morphe patches by DutchPharaoh for several Android apps"
         source = "git@github.com:DutchPharaoh/DutchPharaoh-Patches.git"
         author = "DutchPharaoh"
         contact = "https://github.com/DutchPharaoh/DutchPharaoh-Patches/issues"
