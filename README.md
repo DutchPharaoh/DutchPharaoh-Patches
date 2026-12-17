@@ -26,11 +26,11 @@ A patched APK has a different signature, so it cannot update an official install
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.0.6](https://github.com/DutchPharaoh/DutchPharaoh-Patches/releases/tag/v2.0.6)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**17 patches** across **3 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v2.1.0](https://github.com/DutchPharaoh/DutchPharaoh-Patches/releases/tag/v2.1.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**15 patches** across **3 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Gearslip**](PATCHES.md#gearslip-appseb3thehackergearslip) | 13 | `0.4.0-alpha` | [`app.seb3thehacker.gearslip`](https://play.google.com/store/apps/details?id=app.seb3thehacker.gearslip) |
+| 1 | [**Gearslip**](PATCHES.md#gearslip-appseb3thehackergearslip) | 11 | `0.5.4-alpha` | [`app.seb3thehacker.gearslip`](https://play.google.com/store/apps/details?id=app.seb3thehacker.gearslip) |
 | 2 | [**Sofascore**](PATCHES.md#sofascore-comsofascoreresults) | 2 | `26.11.23` | [`com.sofascore.results`](https://play.google.com/store/apps/details?id=com.sofascore.results) |
 | 3 | [**Waze**](PATCHES.md#waze-comwaze) | 2 | `5.27.4.900` | [`com.waze`](https://play.google.com/store/apps/details?id=com.waze) |
 <!-- PATCHES_END -->
