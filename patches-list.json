@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "patches": [
     {
       "name": "Alerts bar in Android Auto",
@@ -100,6 +100,33 @@
           "targets": [
             {
               "version": "5.27.4.900",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fixed colors",
+      "description": "Keeps Gearslip in its own blue colours, on the phone and the car screen, whatever palette the phone's wallpaper or style setting gives Material You.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "app.seb3thehacker.gearslip",
+          "name": "Gearslip",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1F1F1F",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "0.5.4-alpha",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,

@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.3.0** (`main`) · **17 patches** across **3 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.4.0** (`main`) · **18 patches** across **3 apps** · back to [README](README.md)
 
 ---
 
@@ -12,6 +12,7 @@
 |---|---|
 | **Audio with a locked phone** | Starts the car audio (audio through Gearslip) when the phone is still locked as it is connected. Gearslip shows itself over the lock screen only for the moment it asks Android for the audio, then steps aside to the lock screen again. |
 | **Directions on the car's dashboard** | Shows the directions on the car's dashboard (instrument cluster), as Android Auto does: claims the car's navigation focus while an app navigates, and also sends the turns and distances in the newer messages (0x8006/0x8007) that cars on protocol 1.6 and later read. |
+| **Fixed colors** | Keeps Gearslip in its own blue colours, on the phone and the car screen, whatever palette the phone's wallpaper or style setting gives Material You. |
 | **Keep music player entries** | Shows only the music player when an app also provides a car Settings service, including YT Music Morphe. |
 | **Lanes image** | Shows the lanes image a navigation app sends, as Android Auto does, instead of Gearslip's own drawing of the lane list. Waze sends a single placeholder lane (a right arrow) in that list, and the real lanes only in the image. |
 | **Nav bar pin limit** | Lets you pin more apps to the car's nav bar. Gearslip allows 3.<br><sub>Options: Pinned apps</sub> |

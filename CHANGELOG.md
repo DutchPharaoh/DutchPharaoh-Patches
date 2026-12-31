@@ -1,3 +1,9 @@
+## [2.4.0](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.3.0...v2.4.0) (2026-12-31)
+
+### ✨ New Features
+
+* **gearslip:** Fixed colors ([4905c91](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/4905c91cb3e6e448bb93b5543a6f3d797d0ed452))
+
 ## [2.3.0](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.2.2...v2.3.0) (2026-12-31)
 
 ### ✨ New Features
