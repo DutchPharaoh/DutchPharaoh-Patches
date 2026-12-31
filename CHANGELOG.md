@@ -1,3 +1,9 @@
+## [2.3.0](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.2.2...v2.3.0) (2026-12-31)
+
+### ✨ New Features
+
+* **gearslip:** No autoplay from the car ([885ed9c](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/885ed9c14717be0b095c7d92851982a6c4591647))
+
 ## [2.2.2](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.2.1...v2.2.2) (2026-12-30)
 
 ### 🐛 Bug Fixes
