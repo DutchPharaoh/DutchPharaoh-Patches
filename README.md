@@ -54,6 +54,7 @@ For Gearslip `0.5.4-alpha`. Gearslip 0.5 does a few things on its own that neede
 | **Waze pinch to zoom** | Pinch to zoom works in Waze, as in Android Auto. Gearslip sends both a scroll and a zoom for every pinch step, and every scroll ends Waze's pinch. For Waze only, Gearslip now sends just the zoom while you pinch. Other apps are unchanged. |
 | **Keep music player entries** | For apps that also add a car Settings screen, such as YT Music Morphe, Gearslip shows only that Settings screen in the drawer and drops the music player. This patch drops the Settings screen when the same app also has a music player, so the drawer shows the player. Based on JohninNL's patch of the same name from `nl-morphe-patches`, rewritten for Gearslip. |
 | **No autoplay from the car** | Some cars, such as the 2023 Hyundai Kona, press Play themselves shortly after connecting, even with the car's own resume option off. This ignores the car's Play key for the first 30 seconds of a connection, until you touch the screen. Play/pause on the steering wheel keeps working. |
+| **Fixed colors** (off by default) | Keeps Gearslip in a fixed blue palette, on the phone and the car screen, instead of the one Material You takes from the phone's wallpaper or style setting. |
 
 ## ⚽ Sofascore
 
