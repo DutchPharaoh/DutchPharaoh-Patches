@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-01T09:50:57",
-  "description": "## [2.5.0](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.4.0...v2.5.0) (2027-01-01)\n\n### ✨ New Features\n\n* **maps:** Globe when zoomed out ([8bee279](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/8bee279889bbcf80e19cabfe14f397ae379dd0cd))",
-  "download_url": "https://github.com/DutchPharaoh/DutchPharaoh-Patches/releases/download/v2.5.0/patches-2.5.0.mpp",
+  "created_at": "2027-01-01T11:28:06",
+  "description": "## [2.5.1](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.5.0...v2.5.1) (2027-01-01)\n\n### 🐛 Bug Fixes\n\n* **maps:** No crash on the search bar or a place while the globe is there ([acada81](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/acada818ed68b209ae1054a3b4dff40dc7a96341))",
+  "download_url": "https://github.com/DutchPharaoh/DutchPharaoh-Patches/releases/download/v2.5.1/patches-2.5.1.mpp",
   "signature_download_url": "",
-  "version": "2.5.0"
+  "version": "2.5.1"
 }
