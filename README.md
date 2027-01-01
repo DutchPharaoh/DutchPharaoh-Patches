@@ -27,7 +27,7 @@ A patched APK has a different signature, so it cannot update an official install
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.5.0](https://github.com/DutchPharaoh/DutchPharaoh-Patches/releases/tag/v2.5.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**19 patches** across **4 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v2.5.1](https://github.com/DutchPharaoh/DutchPharaoh-Patches/releases/tag/v2.5.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**19 patches** across **4 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
