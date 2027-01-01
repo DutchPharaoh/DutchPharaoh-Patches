@@ -138,7 +138,7 @@ final class Fade {
         return Math.log(Math.tan(Math.PI / 4 + lat / 2)) / (2 * Math.PI);
     }
 
-    private final class Picture extends View {
+    final class Picture extends View {
         private final Bitmap bitmap;
         private final double[] from;
         private final double density;

@@ -117,6 +117,19 @@ public final class Globe {
         if (globe.getVisibility() != View.VISIBLE) globe.setVisibility(View.VISIBLE);
     }
 
+    /**
+     * How many views Maps itself has put in the map's container. Maps stops with an error when that is not
+     * exactly one, on every change of screen, and ours are in there too.
+     */
+    public static int children(ViewGroup container) {
+        int count = 0;
+        for (int i = 0; i < container.getChildCount(); i++) {
+            View child = container.getChildAt(i);
+            if (!(child instanceof SatelliteGlobe) && !(child instanceof Fade.Picture)) count++;
+        }
+        return count;
+    }
+
     /** The layers that are on, for one map; Maps keeps this map up to date itself. */
     public static void layers(Map<?, ?> on) {
         remember(layerMaps, on);

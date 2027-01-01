@@ -13,6 +13,8 @@ Developer notes, back to [README](../README.md). Checked against 26.47.00.102234
 
 **Satellite** (`SatelliteGlobe.java`). Google's globe cannot bend satellite pictures, so a `GLSurfaceView` right above the map draws a globe of its own, from the same camera. It takes no touches: these go to the map below. Its pictures (`Tiles.java`) are in `assets/globe.webp`, which is not one picture but 5460 of them with an index; the name keeps it from being compressed, so that it can be read in place. Borders and labels are in `World.java`.
 
+**The container.** Both the satellite globe and the picture for the transition sit next to the map in `MapViewContainer`. Maps throws an `IllegalStateException` on a change of screen (the search bar, a tap on a place) when that holds more than the map, so the patch leaves these views out of the count (`Globe.children()`).
+
 **Data**
 
 - `patches/src/main/resources/maps/globe.pack`: made by [maps/pictures.py](maps/pictures.py) from NASA's Blue Marble, as tiles in the npm package `@freetiler/nasa-bluemarble`.

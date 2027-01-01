@@ -4,6 +4,7 @@ import app.dutchpharaoh.patches.shared.Constants.COMPATIBILITY_MAPS
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.rawResourcePatch
@@ -11,6 +12,7 @@ import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -34,6 +36,7 @@ import java.nio.ByteOrder
  */
 
 private const val GLOBE = "Lapp/dutchpharaoh/extension/maps/Globe;"
+private const val MAP_CONTAINER = "Lcom/google/android/apps/gmm/base/views/map/MapViewContainer;"
 private const val NATIVE_CONTROLLER = "Lcom/google/android/libraries/geo/mapcore/geoxp/jni/NativeMapController;"
 private const val CONFIG_PROVIDER =
     "Lcom/google/android/libraries/geo/mapcore/geoxp/jni/providers/MapCoreConfigProvider;"
@@ -276,5 +279,18 @@ val globePatch = bytecodePatch(
         val switches = store.methods.filter { it.hasShape(listOf(layerType), "V") }
         if (switches.size != 2) throw PatchException("Layer switches: expected 2, found ${switches.size}")
         switches.forEach { it.addInstructions(0, "invoke-static {}, $GLOBE->layerChanged()V") }
+
+        // 5. MapViewContainer: checks that the map is the only view in it. Leave ours out of that count.
+        val container = mutableClassDefBy(MAP_CONTAINER)
+        val counts = container.methods.flatMap { method ->
+            method.code.withIndex().filter { it.value.methodRef?.name == "getChildCount" }.map { method to it.index }
+        }
+        val (counter, count) = counts.singleOrNull().orChanged("Count of views in the map's container")
+        val counted = (counter.code[count] as? FiveRegisterInstruction).orChanged("Count of views in the map's container").registerC
+        counter.replaceInstruction(count, "invoke-static { v$counted }, $GLOBE->children(Landroid/view/ViewGroup;)I")
+        // The map moves to another container along with the screen, without ours: have it choose again there.
+        container.methods.filter { m -> m.code.any { it.methodRef?.name == "addView" } }.singleOrNull()
+            .orChanged("Method that puts the map in its container")
+            .addInstructions(0, "invoke-static {}, $GLOBE->layerChanged()V")
     }
 }
