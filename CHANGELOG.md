@@ -1,3 +1,9 @@
+## [2.5.0](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.4.0...v2.5.0) (2027-01-01)
+
+### ✨ New Features
+
+* **maps:** Globe when zoomed out ([8bee279](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/8bee279889bbcf80e19cabfe14f397ae379dd0cd))
+
 ## [2.4.0](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.3.0...v2.4.0) (2026-12-31)
 
 ### ✨ New Features
