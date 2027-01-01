@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-31T13:41:14",
-  "description": "## [2.4.0](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.3.0...v2.4.0) (2026-12-31)\n\n### ✨ New Features\n\n* **gearslip:** Fixed colors ([4905c91](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/4905c91cb3e6e448bb93b5543a6f3d797d0ed452))",
-  "download_url": "https://github.com/DutchPharaoh/DutchPharaoh-Patches/releases/download/v2.4.0/patches-2.4.0.mpp",
+  "created_at": "2027-01-01T09:50:57",
+  "description": "## [2.5.0](https://github.com/DutchPharaoh/DutchPharaoh-Patches/compare/v2.4.0...v2.5.0) (2027-01-01)\n\n### ✨ New Features\n\n* **maps:** Globe when zoomed out ([8bee279](https://github.com/DutchPharaoh/DutchPharaoh-Patches/commit/8bee279889bbcf80e19cabfe14f397ae379dd0cd))",
+  "download_url": "https://github.com/DutchPharaoh/DutchPharaoh-Patches/releases/download/v2.5.0/patches-2.5.0.mpp",
   "signature_download_url": "",
-  "version": "2.4.0"
+  "version": "2.5.0"
 }
